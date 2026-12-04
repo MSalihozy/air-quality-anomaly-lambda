@@ -168,7 +168,7 @@ with col5:
     else:
         delta_text = "High ⚠️"
         delta_color = "inverse"
-    st.metric("Average PM2.5 (µg/m³)", f"{avg_pm25:.1f}", delta=delta_text, delta_color=delta_color)
+    st.metric("Average PM2.5 (AQI sub-index)", f"{avg_pm25:.1f}", delta=delta_text, delta_color=delta_color)
 
 st.divider()
 
@@ -307,7 +307,7 @@ with col_trend:
                     y="value",
                     color="parameter",
                     markers=True,
-                    labels={"value": "Value (µg/m³)", "event_time": "Time"},
+                    labels={"value": "Value (AQI sub-index)", "event_time": "Time"},
                     height=400,
                 )
             else:
@@ -316,7 +316,7 @@ with col_trend:
                 fig_trend.update_layout(
                     height=400,
                     xaxis_title="Time",
-                    yaxis_title="Value (µg/m³)",
+                    yaxis_title="Value (AQI sub-index)",
                 )
 
             # Sensör doyumu noktalarını gri X olarak ekle
