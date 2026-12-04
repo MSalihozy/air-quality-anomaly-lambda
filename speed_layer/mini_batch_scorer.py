@@ -294,7 +294,9 @@ def write_scored_parquet(scored: pd.DataFrame):
         city_dir = out_path / f"city={city}"
         city_dir.mkdir(parents=True, exist_ok=True)
         out_file = city_dir / f"part-{timestamp_tag}.parquet"
-        grp.to_parquet(out_file, index=False)
+        # The city is encoded in the directory name; keeping it in the payload
+        # as well makes the column ambiguous when the dataset is read back.
+        grp.drop(columns=["city"]).to_parquet(out_file, index=False)
 
 
 def emit_alerts(producer, scored: pd.DataFrame):

@@ -10,6 +10,7 @@ Veri kaynakları:
 Çalıştırma:
   streamlit run dashboard/app.py
 """
+import os
 import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -93,7 +94,7 @@ with st.sidebar:
 
     time_window_hours = st.slider(
         "Time window (last N hours)",
-        min_value=6, max_value=360, value=240, step=12,
+        min_value=6, max_value=480, value=240, step=12,
     )
 
     st.divider()
@@ -116,6 +117,9 @@ with st.sidebar:
 
 # --- Filtreleri uygula ---
 now = datetime.now(timezone.utc)
+if os.getenv("SNAPSHOT_MODE", "0") == "1" and not events.empty:
+    # Anchor the window to the frozen snapshot instead of wall-clock time.
+    now = events["event_time"].max()
 cutoff = now - timedelta(hours=time_window_hours)
 
 events_filt = events[
@@ -327,7 +331,7 @@ with col_trend:
                         y=df_sat["value"],
                         mode="markers",
                         marker=dict(symbol="x", size=12, color="#888888", line=dict(color="#444444", width=1)),
-                        name="Sensor saturation (data quality)",
+                        name="Capped value (data quality)",
                         hovertemplate="<b>SENSOR SATURATION</b><br>Time: %{x}<br>%{text}: %{y}<extra></extra>",
                         text=df_sat["parameter"],
                     )
@@ -358,9 +362,9 @@ with col_trend:
             if not df_sat.empty:
                 n_sat = len(df_sat)
                 st.caption(
-                    f"⚠️ **Data quality note:** At this station, {n_sat} measurements are stuck at the sensor saturation limit "
+                    f"⚠️ **Data quality note:** At this station, {n_sat} measurements are pinned at the reporting cap "
                     f"(PM2.5 ≥ {SAT_LIMITS['pm25']:.0f} or PM10 ≥ {SAT_LIMITS['pm10']:.0f}). "
-                    f"These are shown with a gray X marker, separate from genuine anomalies."
+                    f"These lie beyond the end of the index scale and are shown with a gray X marker, separate from genuine anomalies."
                 )
 
             st.plotly_chart(fig_trend, use_container_width=True)
@@ -375,10 +379,11 @@ with col_bar:
     if scored_filt.empty or "is_anomaly_lstm" not in scored_filt.columns:
         st.info("No scored data or LSTM column is missing.")
     else:
-        # 3 kategori: sadece IF, sadece LSTM, ortak
-        only_if = ((scored_filt["is_anomaly_if"]) & (~scored_filt["is_anomaly_lstm"].fillna(False))).sum()
-        only_lstm = ((~scored_filt["is_anomaly_if"]) & (scored_filt["is_anomaly_lstm"].fillna(False))).sum()
-        both = ((scored_filt["is_anomaly_if"]) & (scored_filt["is_anomaly_lstm"].fillna(False))).sum()
+        # Compare only on records that both detectors were able to score.
+        cmp_df = scored_filt[scored_filt["lstm_mse"].notna()]
+        only_if = ((cmp_df["is_anomaly_if"]) & (~cmp_df["is_anomaly_lstm"].fillna(False))).sum()
+        only_lstm = ((~cmp_df["is_anomaly_if"]) & (cmp_df["is_anomaly_lstm"].fillna(False))).sum()
+        both = ((cmp_df["is_anomaly_if"]) & (cmp_df["is_anomaly_lstm"].fillna(False))).sum()
 
         comparison_df = pd.DataFrame({
             "Kategori": ["IF only", "LSTM AE only", "Both (IF ∩ LSTM)"],
@@ -407,7 +412,7 @@ with col_bar:
         st.plotly_chart(fig_bar, use_container_width=True)
 
         st.caption(
-            f"💡 **Both** ({int(both)} anomalies) — confirmed by two different paradigms, highest confidence. "
+            f"💡 **Both** ({int(both)} anomalies) — flagged by both paradigms. "
             f"**LSTM only** ({int(only_lstm)}) — temporal pattern disruption. "
             f"**IF only** ({int(only_if)}) — point outlier."
         )
