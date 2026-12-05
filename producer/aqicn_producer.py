@@ -3,7 +3,8 @@ AQICN producer — keşif scriptinin ürettiği aqicn_metadata.json'ı okur,
 her istasyon için /feed/@uid/ endpoint'ini polling ile çağırır,
 gelen ölçümleri normalize edilmiş JSON event'i olarak Kafka'ya yollar.
 
-Test modu: 4 şehir alt kümesi, 2 dakikada bir tur.
+Polls every station listed in aqicn_metadata.json once per
+POLL_INTERVAL_SEC (default 300 s = 5 min).
 """
 import os
 import json
@@ -141,7 +142,15 @@ def normalize_event(city, station_meta, feed_payload):
 
 
 def make_producer():
-    """Kafka producer factory — JSON serializer + idempotence ayarlı."""
+    """Kafka producer factory — JSON serializer, acks="all", retries enabled.
+
+    Idempotent production is NOT enabled, so a retried batch can be written
+    twice. Duplicates are harmless: every event carries a deterministic
+    event_id (aqicn:<uid>:<parameter>:<measured_at>) and the speed layer
+    removes repeats with dropDuplicates(["event_id"]) under a 10-minute
+    watermark. Delivery is therefore at-least-once at the producer and
+    effectively exactly-once at the serving layer.
+    """
     return KafkaProducer(
         bootstrap_servers=KAFKA_BOOTSTRAP,
         value_serializer=lambda v: json.dumps(v).encode("utf-8"),

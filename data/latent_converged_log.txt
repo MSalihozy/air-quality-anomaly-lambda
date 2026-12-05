@@ -1,0 +1,53 @@
+[data_prep] Raw events okunuyor...
+[data_prep]   Long format: 20225 satır, 39 istasyon
+[data_prep] Long → wide pivot...
+[data_prep]   Wide format: 2178 satır × 21 kolon
+[data_prep] Engineered feature'lar ekleniyor...
+[data_prep] Eksik feature filtresi (min 8 core feature)...
+[data_prep]   2178 → 1333 satır
+[data_prep] Missing imputation...
+[data_prep] Train/val split...
+[data_prep]   Train: 1066 | Val: 267
+train 793 | val 41 sequences
+budget 1200 epochs, patience 120
+
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796463997.580031  427902 cuda_executor.cc:1001] could not open file to read NUMA node: /sys/bus/pci/devices/0000:01:00.0/numa_node
+Your kernel may have been built without NUMA support.
+  latent= 2 seed=42  ran= 496  best epoch= 376  train=0.2160  val=0.4050  ratio=1.88
+  latent= 2 seed=43  ran= 291  best epoch= 171  train=0.2678  val=0.3960  ratio=1.48
+  latent= 2 seed=44  ran= 494  best epoch= 374  train=0.2147  val=0.3892  ratio=1.81
+  latent= 2 seed=45  ran= 216  best epoch=  96  train=0.2991  val=0.6230  ratio=2.08
+  latent= 2 seed=46  ran= 423  best epoch= 303  train=0.2250  val=0.4333  ratio=1.93
+  --> latent=2: val 0.449 +/- 0.088 | train 0.245 | ratio 1.84 +/- 0.20 | params 2114 | capped 0/5
+
+  latent= 4 seed=42  ran= 331  best epoch= 211  train=0.2198  val=0.3984  ratio=1.81
+  latent= 4 seed=43  ran= 512  best epoch= 392  train=0.1722  val=0.3584  ratio=2.08
+  latent= 4 seed=44  ran= 170  best epoch=  50  train=0.3194  val=0.5665  ratio=1.77
+  latent= 4 seed=45  ran= 277  best epoch= 157  train=0.2080  val=0.4048  ratio=1.95
+  latent= 4 seed=46  ran= 182  best epoch=  62  train=0.2648  val=0.4598  ratio=1.74
+  --> latent=4: val 0.438 +/- 0.072 | train 0.237 | ratio 1.87 +/- 0.13 | params 2466 | capped 0/5
+
+  latent= 8 seed=42  ran= 252  best epoch= 132  train=0.1668  val=0.3428  ratio=2.06
+  latent= 8 seed=43  ran= 222  best epoch= 102  train=0.1835  val=0.3519  ratio=1.92
+  latent= 8 seed=44  ran= 188  best epoch=  68  train=0.2200  val=0.3960  ratio=1.80
+  latent= 8 seed=45  ran= 581  best epoch= 461  train=0.1369  val=0.3130  ratio=2.29
+  latent= 8 seed=46  ran= 286  best epoch= 166  train=0.1596  val=0.3238  ratio=2.03
+  --> latent=8: val 0.345 +/- 0.029 | train 0.173 | ratio 2.02 +/- 0.16 | params 3458 | capped 0/5
+
+  latent=16 seed=42  ran= 234  best epoch= 114  train=0.1471  val=0.3214  ratio=2.18
+  latent=16 seed=43  ran= 178  best epoch=  58  train=0.1820  val=0.3218  ratio=1.77
+  latent=16 seed=44  ran= 176  best epoch=  56  train=0.1851  val=0.3925  ratio=2.12
+  latent=16 seed=45  ran= 176  best epoch=  56  train=0.1766  val=0.3190  ratio=1.81
+  latent=16 seed=46  ran= 180  best epoch=  60  train=0.1839  val=0.4209  ratio=2.29
+  --> latent=16: val 0.355 +/- 0.043 | train 0.175 | ratio 2.03 +/- 0.21 | params 6594 | capped 0/5
+
+ latent  params    train      val   val sd   ratio  epochs  capped
+----------------------------------------------------------------
+      2    2114    0.245    0.449    0.088    1.84     264       0
+      4    2466    0.237    0.438    0.072    1.87     174       0
+      8    3458    0.173    0.345    0.029    2.02     186       0
+     16    6594    0.175    0.355    0.043    2.03      69       0
+----------------------------------------------------------------
+lowest mean validation loss: latent=8 (0.345 +/- 0.029)
+Saved: data/latent_ablation_converged.json
