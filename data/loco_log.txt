@@ -1,0 +1,60 @@
+[data_prep] Raw events okunuyor...
+[data_prep]   Long format: 20225 satır, 39 istasyon
+[data_prep] Long → wide pivot...
+[data_prep]   Wide format: 2178 satır × 21 kolon
+[data_prep] Engineered feature'lar ekleniyor...
+[data_prep] Eksik feature filtresi (min 8 core feature)...
+[data_prep]   2178 → 1333 satır
+[data_prep] Missing imputation...
+[data_prep] Train/val split...
+[data_prep]   Train: 1066 | Val: 267
+
+=== Turkey ===  held-out test 160 | early 286 | other regions 465
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796457938.737326   49389 cuda_executor.cc:1001] could not open file to read NUMA node: /sys/bus/pci/devices/0000:01:00.0/numa_node
+Your kernel may have been built without NUMA support.
+  unseen  seed=42  n= 465  mean=2.8231  median=1.6869
+  unseen  seed=43  n= 465  mean=2.8762  median=1.5975
+  unseen  seed=44  n= 465  mean=2.9207  median=1.6959
+  unseen  seed=45  n= 465  mean=2.6916  median=1.4452
+  unseen  seed=46  n= 465  mean=3.1989  median=1.8748
+  --> unseen: mean 2.9021 +/- 0.1671 | median 1.6600 +/- 0.1401
+  seen    seed=42  n= 465  mean=0.3032  median=0.2326
+  seen    seed=43  n= 465  mean=0.3298  median=0.2137
+  seen    seed=44  n= 465  mean=0.2524  median=0.1940
+  seen    seed=45  n= 465  mean=0.2645  median=0.2200
+  seen    seed=46  n= 465  mean=0.2680  median=0.2064
+  --> seen: mean 0.2836 +/- 0.0286 | median 0.2133 +/- 0.0129
+  GAP mean +2.6185 | GAP median +1.4467
+
+=== Western Europe ===  held-out test 42 | early 64 | other regions 928
+  unseen  seed=42  n= 928  mean=0.9494  median=1.0016
+  unseen  seed=43  n= 928  mean=0.6096  median=0.5788
+  unseen  seed=44  n= 928  mean=0.7718  median=0.6886
+  unseen  seed=45  n= 928  mean=0.5374  median=0.4827
+  unseen  seed=46  n= 928  mean=0.7702  median=0.7982
+  --> unseen: mean 0.7277 +/- 0.1436 | median 0.7100 +/- 0.1801
+  seen    seed=42  n= 928  mean=0.3845  median=0.3698
+  seen    seed=43  n= 928  mean=0.3878  median=0.3728
+  seen    seed=44  n= 928  mean=0.3771  median=0.3764
+  seen    seed=45  n= 928  mean=0.3648  median=0.3454
+  seen    seed=46  n= 928  mean=0.3939  median=0.4001
+  --> seen: mean 0.3816 +/- 0.0100 | median 0.3729 +/- 0.0174
+  GAP mean +0.3461 | GAP median +0.3371
+
+=== South Asia ===  held-out test 108 | early 167 | other regions 723
+  unseen  seed=42  n= 723  mean=243.7263  median=196.1200
+  unseen  seed=43  n= 723  mean=241.9929  median=196.5458
+  unseen  seed=44  n= 723  mean=239.5307  median=202.4767
+  unseen  seed=45  n= 723  mean=251.6963  median=204.9798
+  unseen  seed=46  n= 723  mean=246.2857  median=198.9894
+  --> unseen: mean 244.6464 +/- 4.1581 | median 199.8223 +/- 3.4288
+  seen    seed=42  n= 723  mean=5.5250  median=0.6411
+  seen    seed=43  n= 723  mean=4.5667  median=0.4095
+  seen    seed=44  n= 723  mean=5.3471  median=0.7081
+  seen    seed=45  n= 723  mean=5.2239  median=0.5883
+  seen    seed=46  n= 723  mean=4.5555  median=0.4726
+  --> seen: mean 5.0437 +/- 0.4055 | median 0.5639 +/- 0.1091
+  GAP mean +239.6027 | GAP median +199.2584
+
+Kaydedildi: data/loco_results.json

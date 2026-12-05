@@ -1,0 +1,59 @@
+{
+  "Turkey": {
+    "n_test": 160,
+    "n_train": 465,
+    "n_region_in_seen": 232,
+    "unseen": {
+      "mean_of_means": 2.902099392039358,
+      "sd_of_means": 0.16713448054670405,
+      "mean_of_medians": 1.6600473384239856,
+      "sd_of_medians": 0.14014302404613155
+    },
+    "seen": {
+      "mean_of_means": 0.28357424537736725,
+      "sd_of_means": 0.02863363270405945,
+      "mean_of_medians": 0.21332233131381256,
+      "sd_of_medians": 0.012932461998731095
+    },
+    "gap_mean": 2.618525146661991,
+    "gap_median": 1.446725007110173
+  },
+  "Western Europe": {
+    "n_test": 42,
+    "n_train": 928,
+    "n_region_in_seen": 64,
+    "unseen": {
+      "mean_of_means": 0.7276966419530476,
+      "sd_of_means": 0.14356198501695352,
+      "mean_of_medians": 0.7099783192052935,
+      "sd_of_medians": 0.18007326047150407
+    },
+    "seen": {
+      "mean_of_means": 0.38162999897086114,
+      "sd_of_means": 0.01003006988808667,
+      "mean_of_medians": 0.37289558591452143,
+      "sd_of_medians": 0.01742969568121694
+    },
+    "gap_mean": 0.3460666429821865,
+    "gap_median": 0.3370827332907721
+  },
+  "South Asia": {
+    "n_test": 108,
+    "n_train": 723,
+    "n_region_in_seen": 167,
+    "unseen": {
+      "mean_of_means": 244.64637166183374,
+      "sd_of_means": 4.1580622304436705,
+      "mean_of_medians": 199.82234559417415,
+      "sd_of_medians": 3.4287699389614086
+    },
+    "seen": {
+      "mean_of_means": 5.04365318945521,
+      "sd_of_means": 0.4054790138703936,
+      "mean_of_medians": 0.5639216906649788,
+      "sd_of_medians": 0.10910547165720753
+    },
+    "gap_mean": 239.60271847237854,
+    "gap_median": 199.25842390350917
+  }
+}
