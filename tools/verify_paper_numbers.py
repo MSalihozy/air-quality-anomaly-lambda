@@ -46,7 +46,7 @@ sonuclar.append(kontrol("Version B training sequences", 793, len(Xb)))
 sonuclar.append(kontrol("Validation sequences", 41, len(Xv)))
 sonuclar.append(kontrol("Validation sequences (Turkey excluded)", 41, len(Xvn)))
 
-print("\n-- Table 14: Mumbai Powai saturation --")
+print("\n-- Table 17: Mumbai Powai saturation --")
 snap["param"] = snap["event_id"].astype(str).str.split(":").str[2]
 powai = snap[snap["station_name"].astype(str).str.contains("Powai", na=False)]
 pm25 = powai.loc[powai["param"]=="pm25", "value"].dropna()
@@ -60,6 +60,12 @@ sonuclar.append(kontrol("PM2.5 readings in [500, 758)", 0,
 all_pm25 = snap.loc[snap["param"]=="pm25", "value"].dropna()
 sonuclar.append(kontrol("Highest genuine PM2.5 (below ceiling)", 298,
                         int(all_pm25[all_pm25<758].max())))
+
+all_pm10 = snap.loc[snap["param"]=="pm10", "value"].dropna()
+sonuclar.append(kontrol("Network PM2.5 records at 758", 34, int((all_pm25>=758).sum())))
+sonuclar.append(kontrol("Network PM10 records at 999", 34, int((all_pm10>=999).sum())))
+sonuclar.append(kontrol("Network PM10 readings in [500, 999)", 4,
+                        int(((all_pm10>=500)&(all_pm10<999)).sum())))
 
 print("\n-- Model artefacts --")
 lb = json.load(open("data/models/lstm_metadata_full.json"))

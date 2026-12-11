@@ -290,7 +290,7 @@ with col_trend:
             )
         else:
             # Sensör doyumu eşikleri (data quality)
-            SAT_LIMITS = {"pm25": 500.0, "pm10": 999.0}
+            SAT_LIMITS = {"pm25": 500.0, "pm10": 500.0}
 
             df_sorted = st_data.sort_values("event_time").copy()
 
