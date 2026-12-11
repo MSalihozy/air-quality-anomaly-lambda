@@ -9,7 +9,11 @@ Her N dakikada bir:
   5. Anomali olanları (-1 prediction) anomaly_alerts Kafka topic'ine yollar
 
 Stateful: hangi event_time'a kadar işlendiğini /data/checkpoints/scorer_state.json'da tutar.
-Bu sayede iki tur arasında sadece YENİ event'ler işlenir, idempotent çalışır.
+Bu sayede iki tur arasında sadece YENI event'ler islenir: ayni event_id
+ikinci kez skorlanmaz. Bu, scorer'in tur-bazli tekrarsizligidir; Kafka
+producer tarafinda idempotence (enable_idempotence) ETKIN DEGILDIR --
+yinelenen kayitlar asagi akista watermark altinda dropDuplicates
+(["event_id"]) ile bastirilir.
 
 Çalıştırma:
   python -m speed_layer.mini_batch_scorer

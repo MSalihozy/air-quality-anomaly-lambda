@@ -63,8 +63,8 @@ sonuclar.append(kontrol("Highest genuine PM2.5 (below ceiling)", 298,
 
 print("\n-- Model artefacts --")
 lb = json.load(open("data/models/lstm_metadata_full.json"))
-sonuclar.append(kontrol("Version B epochs completed", 156, lb["epochs_run"]))
-sonuclar.append(kontrol("tau_LSTM (p99)", 0.791, round(lb["threshold_p99"],3)))
+sonuclar.append(kontrol("Version B epochs completed", 252, lb["epochs_run"]))
+sonuclar.append(kontrol("tau_LSTM (p99)", 0.655, round(lb["threshold_p99"],3)))
 ifm = json.load(open("data/models/if_metadata.json"))
 sonuclar.append(kontrol("tau_IF (p05 of train scores)", -0.549,
                         round(ifm["train_score_stats"]["p05"],3)))

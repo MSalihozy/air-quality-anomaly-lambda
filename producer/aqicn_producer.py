@@ -5,6 +5,11 @@ gelen ölçümleri normalize edilmiş JSON event'i olarak Kafka'ya yollar.
 
 Polls every station listed in aqicn_metadata.json once per
 POLL_INTERVAL_SEC (default 300 s = 5 min).
+
+Producer-side idempotence (enable_idempotence) is not enabled. Duplicate
+records are suppressed downstream by the speed layer, which applies
+dropDuplicates(["event_id"]) under a 10-minute watermark, so delivery
+semantics do not depend on producer-side deduplication.
 """
 import os
 import json
