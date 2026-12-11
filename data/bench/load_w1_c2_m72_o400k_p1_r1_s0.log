@@ -1,0 +1,18 @@
+snapshot 20225 records x 18 = 364,050 to send
+topic air_quality_events | bootstrap localhost:9092 | rate unthrottled
+      2.0s  sent     28,216      14,034 rec/s    7.8%
+      4.0s  sent     56,891      14,162 rec/s   15.6%
+      6.0s  sent     82,976      13,787 rec/s   22.8%
+      8.0s  sent    109,089      13,603 rec/s   30.0%
+     10.0s  sent    138,375      13,811 rec/s   38.0%
+     12.0s  sent    165,785      13,793 rec/s   45.5%
+     14.0s  sent    194,090      13,845 rec/s   53.3%
+     16.0s  sent    223,793      13,970 rec/s   61.5%
+     18.0s  sent    249,662      13,853 rec/s   68.6%
+     20.0s  sent    276,565      13,812 rec/s   76.0%
+     22.0s  sent    301,567      13,693 rec/s   82.8%
+     24.0s  sent    327,303      13,623 rec/s   89.9%
+     26.0s  sent    355,487      13,658 rec/s   97.6%
+
+sent 364,050 records in 26.6 s = 13,684 rec/s
+summary -> data/bench/load_w1_c2_m72_o400k_p1_r1_s0.json

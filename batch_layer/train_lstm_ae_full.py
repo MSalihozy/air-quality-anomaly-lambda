@@ -47,11 +47,11 @@ LSTM_META_PATH = MODELS_DIR / "lstm_metadata_full.json"
 
 # Aynı hyperparameters
 SEQUENCE_LEN = 12
-LATENT_DIM = 4
+LATENT_DIM = 8            # 4 -> 8: converged 5-seed ablation, p = 0.016 against d=4
 HIDDEN_DIM = 12
-EPOCHS = 200
+EPOCHS = 1200             # raised: the 200-epoch cap stopped training before convergence
 BATCH_SIZE = 16
-PATIENCE = 20
+PATIENCE = 120            # raised: the 41-sequence validation set makes val_loss noisy
 LEARNING_RATE = 5e-4
 KERAS_VAL_SPLIT = 0.15
 RANDOM_STATE = 42

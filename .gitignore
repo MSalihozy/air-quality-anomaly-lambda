@@ -19,3 +19,6 @@ data/batch_results/
 .DS_Store
 Thumbs.db
 *.backup
+
+# Duzenleme yedekleri
+*.bak

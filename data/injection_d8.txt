@@ -1,0 +1,62 @@
+2026-12-05 22:13:32.464030: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:485] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+2026-12-05 22:13:32.543992: E external/local_xla/xla/stream_executor/cuda/cuda_dnn.cc:8454] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+2026-12-05 22:13:32.556021: E external/local_xla/xla/stream_executor/cuda/cuda_blas.cc:1452] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+[1/6] Modeller yükleniyor...
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796498016.292685 3312621 cuda_executor.cc:1001] could not open file to read NUMA node: /sys/bus/pci/devices/0000:01:00.0/numa_node
+Your kernel may have been built without NUMA support.
+      ✓ IF, LSTM-AE yüklendi. LSTM eşik p99 = 0.6548
+[2/6] Temiz veri kümesi hazırlanıyor...
+      ✓ 1333 satır temiz veri hazır.
+      ✓ 24 istasyon ≥12 saatlik veri içeriyor.
+[3/6] 60 adet dizi rastgele seçiliyor...
+      ✓ 60 dizi seçildi.
+[4/6] SUBTLE anomaliler enjekte ediliyor ve skorlanıyor...
+[5/6] PRONOUNCED anomaliler enjekte ediliyor ve skorlanıyor...
+[6/6] Sonuç raporları üretiliyor...
+
+==============================================================================
+SUBTLE ANOMALILER
+==============================================================================
+
+--- SPIKE (20 örneklem) ---
+Model                    TP   FN   FP   TN    Prec     Rec      F1
+Isolation Forest          3   17    0   20  1.000   0.150   0.261
+LSTM-AE                   2   18    1   19  0.667   0.100   0.174
+Hibrit (Birleşim)         4   16    1   19  0.800   0.200   0.320
+
+--- DRIFT (20 örneklem) ---
+Model                    TP   FN   FP   TN    Prec     Rec      F1
+Isolation Forest          6   14    1   19  0.857   0.300   0.444
+LSTM-AE                   7   13    0   20  1.000   0.350   0.519
+Hibrit (Birleşim)         9   11    1   19  0.900   0.450   0.600
+
+--- FLATLINE (20 örneklem) ---
+Model                    TP   FN   FP   TN    Prec     Rec      F1
+Isolation Forest          0   20    0   20  0.000   0.000   0.000
+LSTM-AE                   0   20    0   20  0.000   0.000   0.000
+Hibrit (Birleşim)         0   20    0   20  0.000   0.000   0.000
+
+==============================================================================
+PRONOUNCED ANOMALILER
+==============================================================================
+
+--- SPIKE (20 örneklem) ---
+Model                    TP   FN   FP   TN    Prec     Rec      F1
+Isolation Forest         20    0    0   20  1.000   1.000   1.000
+LSTM-AE                   3   17    1   19  0.750   0.150   0.250
+Hibrit (Birleşim)        20    0    1   19  0.952   1.000   0.976
+
+--- DRIFT (20 örneklem) ---
+Model                    TP   FN   FP   TN    Prec     Rec      F1
+Isolation Forest         20    0    1   19  0.952   1.000   0.976
+LSTM-AE                  20    0    0   20  1.000   1.000   1.000
+Hibrit (Birleşim)        20    0    1   19  0.952   1.000   0.976
+
+--- FLATLINE (20 örneklem) ---
+Model                    TP   FN   FP   TN    Prec     Rec      F1
+Isolation Forest          0   20    0   20  0.000   0.000   0.000
+LSTM-AE                   0   20    0   20  0.000   0.000   0.000
+Hibrit (Birleşim)         0   20    0   20  0.000   0.000   0.000
+
+✓ Sonuçlar kaydedildi: data/synthetic_test_results.json

@@ -1,0 +1,15 @@
+2026-12-05 14:08:26.258602: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:485] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+2026-12-05 14:08:26.335608: E external/local_xla/xla/stream_executor/cuda/cuda_dnn.cc:8454] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+2026-12-05 14:08:26.346336: E external/local_xla/xla/stream_executor/cuda/cuda_blas.cc:1452] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+14:08:29 | INFO    | IF model yükleniyor: data/models/isolation_forest.joblib
+14:08:30 | INFO    |   IF | Eğitim: 2026-05-04T15:39:02.105439+00:00, train sample: 1003
+14:08:30 | INFO    | LSTM AE model yükleniyor: data/models/lstm_autoencoder_full.keras
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796468910.341339  889300 cuda_executor.cc:1001] could not open file to read NUMA node: /sys/bus/pci/devices/0000:01:00.0/numa_node
+Your kernel may have been built without NUMA support.
+14:08:30 | INFO    |   LSTM | Eğitim: 2026-12-05T10:54:45.540405+00:00, sequences: 793, threshold p99: 0.6548
+
+Scored 1,333 station-hour records -> data/raw_parquet/scored
+  Isolation Forest anomalies : 83
+  LSTM Autoencoder anomalies : 11
+  Intersection               : 3

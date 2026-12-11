@@ -1,0 +1,11 @@
+{
+  "multiplier": 3,
+  "target_rate": 0,
+  "no_send": false,
+  "records": 60675,
+  "seconds": 3.8833285220007383,
+  "achieved_rate": 15624.482877575214,
+  "topic": "calib",
+  "snapshot_records": 20225,
+  "finished_at": "2026-12-08T09:16:24.685363+00:00"
+}

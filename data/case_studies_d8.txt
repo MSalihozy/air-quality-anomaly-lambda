@@ -1,0 +1,74 @@
+==============================================================================================================
+A) INTERSECTION  (both paradigms)
+==============================================================================================================
+              station_name                event_time  pm25  pm10   co  if_score  lstm_mse
+    Sector-1, Noida, India 2026-04-27 16:30:00+00:00 183.0 868.0  3.9 -0.606023  0.681343
+    Sector-1, Noida, India 2026-04-27 17:30:00+00:00 153.0 735.0  4.3 -0.583673  0.766258
+Bursa Beyazit Cad., Turkey 2026-05-13 10:00:00+00:00  52.0  37.0 44.1 -0.573254  0.668957
+
+==============================================================================================================
+B) ONLY-LSTM  (candidates for Case Study 1)
+==============================================================================================================
+          station_name                event_time  pm25  pm10  co  if_score  lstm_mse
+Sector-1, Noida, India 2026-04-28 01:30:00+00:00  97.0 132.0 5.5 -0.542977  0.763002
+Sector-1, Noida, India 2026-04-28 02:30:00+00:00 125.0 163.0 6.3 -0.540124  0.754637
+Sector-1, Noida, India 2026-04-28 03:30:00+00:00 155.0 335.0 5.0 -0.543548  0.730040
+Sector-1, Noida, India 2026-04-28 08:30:00+00:00  99.0 171.0 3.7 -0.522574  0.682623
+  Powai, Mumbai, India 2026-04-30 15:30:00+00:00  42.0  21.0 3.0 -0.444890  1.033281
+  Powai, Mumbai, India 2026-04-30 16:30:00+00:00  56.0  29.0 3.0 -0.447115  0.703203
+  Powai, Mumbai, India 2026-05-13 09:30:00+00:00  51.0  26.0 3.0 -0.450596  0.945164
+  Powai, Mumbai, India 2026-05-13 10:30:00+00:00  48.0  24.0 3.0 -0.450568  1.685747
+
+==============================================================================================================
+C) MUMBAI POWAI capped records
+==============================================================================================================
+Powai records 54 | capped 34 | capped and LSTM-scored 32
+
+  run 0 (intermittent): 2 records, 04-28 12:30 .. 04-28 13:30
+    IF score   -0.637 .. -0.549
+    LSTM MSE   not scored (no complete 12-hour sequence)
+
+  run 1 (intermittent): 1 records, 05-02 07:30 .. 05-02 07:30
+    IF score   -0.616 .. -0.616
+    LSTM MSE   0.353 .. 0.353  (scored 1/1)
+    flags      intersection 0 | only IF 1 | only LSTM 0 | neither 0
+
+  run 2 (intermittent): 2 records, 05-02 09:30 .. 05-02 10:30
+    IF score   -0.611 .. -0.611
+    LSTM MSE   0.340 .. 0.351  (scored 2/2)
+    flags      intersection 0 | only IF 2 | only LSTM 0 | neither 0
+
+  run 3 (continuous): 12 records, 05-02 21:30 .. 05-03 08:30
+    IF score   -0.625 .. -0.611
+    LSTM MSE   0.183 .. 0.372  (scored 12/12)
+    flags      intersection 0 | only IF 12 | only LSTM 0 | neither 0
+
+  run 4 (continuous): 8 records, 05-03 10:30 .. 05-03 17:30
+    IF score   -0.619 .. -0.613
+    LSTM MSE   0.225 .. 0.234  (scored 8/8)
+    flags      intersection 0 | only IF 8 | only LSTM 0 | neither 0
+
+  run 5 (continuous): 7 records, 05-03 19:30 .. 05-04 01:30
+    IF score   -0.645 .. -0.617
+    LSTM MSE   0.210 .. 0.236  (scored 7/7)
+    flags      intersection 0 | only IF 7 | only LSTM 0 | neither 0
+
+  run 6 (intermittent): 2 records, 05-04 03:30 .. 05-04 04:30
+    IF score   -0.635 .. -0.634
+    LSTM MSE   0.210 .. 0.211  (scored 2/2)
+    flags      intersection 0 | only IF 2 | only LSTM 0 | neither 0
+
+==============================================================================================================
+D) DELHI SATYAWATI (the station used in the published Case Study 1)
+==============================================================================================================
+records 102 | LSTM-scored 91 | LSTM-flagged 0 | IF-flagged 9
+LSTM MSE range 0.069 .. 0.553
+
+top 6 by LSTM MSE:
+                          station_name                event_time  pm25  pm10   co  if_score  lstm_mse  is_anomaly_if  is_anomaly_lstm
+Satyawati College, Delhi, Delhi, India 2026-04-27 18:30:00+00:00 109.0 378.0  2.2 -0.537963  0.552762          False            False
+Satyawati College, Delhi, Delhi, India 2026-04-27 17:30:00+00:00 156.0 378.0  2.8 -0.552515  0.525860           True            False
+Satyawati College, Delhi, Delhi, India 2026-04-27 16:30:00+00:00 210.0 145.0  3.1 -0.541455  0.499783          False            False
+Satyawati College, Delhi, Delhi, India 2026-04-27 19:30:00+00:00  53.0  60.0  2.8 -0.497054  0.469278          False            False
+Satyawati College, Delhi, Delhi, India 2026-04-27 15:30:00+00:00 173.0 145.0  4.9 -0.522185  0.410943          False            False
+Satyawati College, Delhi, Delhi, India 2026-04-27 13:30:00+00:00 143.0 114.0 12.4 -0.511023  0.365016          False            False

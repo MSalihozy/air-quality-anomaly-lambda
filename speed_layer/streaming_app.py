@@ -12,16 +12,36 @@ Yapılanlar:
        - parquet/raw      (batch layer kaynağı)
        - parquet/aggregates (5dk pencere ortalamaları)
 
+Her kayıt kendi uçtan uca gecikmesini de taşır: processed_at eksi ingested_at.
+Bu, gecikme persentillerini sonradan parquet'ten hesaplanabilir kılar.
+
 Çalıştırma:
   spark-submit \
       --packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.1 \
       speed_layer/streaming_app.py
+
+Ölçeklenebilirlik çalışmasında aşağıdaki değişkenler devreye girer. Hiçbiri
+verilmezse davranış yukarıdaki üretim yapılandırmasıyla birebir aynıdır, yani
+ölçülen boru hattı dağıtılan boru hattıdır:
+
+  SPARK_MASTER            yürütücü çekirdek sayısı, örn. local[4]   (varsayılan local[*])
+  SHUFFLE_PARTITIONS      shuffle partition sayısı                  (varsayılan 4)
+  TRIGGER_SECONDS         micro-batch aralığı                       (varsayılan 30)
+  MAX_OFFSETS_PER_TRIGGER batch başına üst sınır                    (varsayılan sınırsız)
+  RUN_TAG                 çıktı/checkpoint dizinlerini ayırır       (varsayılan yok)
+  CONSOLE_SINK            0 ile konsol sink'i kapatılır             (varsayılan 1)
+  METRICS_PATH            her yoklamada JSONL metrik satırı yazar   (varsayılan yok)
+  POLL_SECONDS            yoklama aralığı                           (varsayılan 5)
+  DRAIN_POLLS             üst üste kaç boş yoklamada durulacağı     (varsayılan 3)
+  MAX_RUNTIME_SECONDS     üst süre sınırı, 0 sınırsız               (varsayılan 0)
 """
+import json
 import os
+import time
 from pyspark.sql import SparkSession
 from pyspark.sql.functions import (
     col, from_json, to_timestamp, window, avg, count,
-    when, lit, expr,
+    when, lit, expr, current_timestamp,
 )
 from pyspark.sql.types import (
     StructType, StructField, StringType, DoubleType, TimestampType,
@@ -31,12 +51,32 @@ from pyspark.sql.types import (
 KAFKA_BOOTSTRAP = os.getenv("KAFKA_BOOTSTRAP_SERVERS", "localhost:9092")
 TOPIC = os.getenv("KAFKA_TOPIC_AIR", "air_quality_events")
 
-DATA_DIR = "data/raw_parquet"
-RAW_PATH = f"{DATA_DIR}/events"
-AGG_PATH = f"{DATA_DIR}/aggregates"
-CKPT_RAW = "data/checkpoints/raw_events"
-CKPT_AGG = "data/checkpoints/aggregates"
-CKPT_CONSOLE = "data/checkpoints/console_alerts"
+SPARK_MASTER = os.getenv("SPARK_MASTER", "local[*]")
+SHUFFLE_PARTITIONS = os.getenv("SHUFFLE_PARTITIONS", "4")
+TRIGGER_SECONDS = int(os.getenv("TRIGGER_SECONDS", "30"))
+MAX_OFFSETS_PER_TRIGGER = os.getenv("MAX_OFFSETS_PER_TRIGGER", "").strip()
+RUN_TAG = os.getenv("RUN_TAG", "").strip()
+CONSOLE_SINK = os.getenv("CONSOLE_SINK", "1") == "1"
+METRICS_PATH = os.getenv("METRICS_PATH", "").strip()
+POLL_SECONDS = float(os.getenv("POLL_SECONDS", "5"))
+DRAIN_POLLS = int(os.getenv("DRAIN_POLLS", "3"))
+MAX_RUNTIME_SECONDS = float(os.getenv("MAX_RUNTIME_SECONDS", "0"))
+LOAD_DONE_FILE = os.getenv("LOAD_DONE_FILE", "").strip()
+
+_sfx = f"_{RUN_TAG}" if RUN_TAG else ""
+# Resolved against the project root rather than the process working directory:
+# in standalone cluster mode the executors that write these paths run in their
+# own work directory under SPARK_HOME, so a relative path silently sends the
+# output there instead of into the project. Launched from the project root, as
+# every reported run is, this resolves to exactly the same location as before.
+_PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA_DIR = os.path.join(_PROJECT_ROOT, "data", "raw_parquet")
+RAW_PATH = f"{DATA_DIR}/events{_sfx}"
+AGG_PATH = f"{DATA_DIR}/aggregates{_sfx}"
+_CKPT_DIR = os.path.join(_PROJECT_ROOT, "data", "checkpoints")
+CKPT_RAW = f"{_CKPT_DIR}/raw_events{_sfx}"
+CKPT_AGG = f"{_CKPT_DIR}/aggregates{_sfx}"
+CKPT_CONSOLE = f"{_CKPT_DIR}/console_alerts{_sfx}"
 
 # Kuralcı anomali eşikleri (AQICN'in iaqi cinsinden — birim parametreye göre değişir,
 # genel pratik: sağlıksız AQI band'leri civarı)
@@ -70,29 +110,147 @@ def build_spark():
     return (
         SparkSession.builder
         .appName("AirQualitySpeedLayer")
-        .master("local[*]")
-        .config("spark.sql.shuffle.partitions", "4")
+        .master(SPARK_MASTER)
+        .config("spark.sql.shuffle.partitions", SHUFFLE_PARTITIONS)
         .config("spark.sql.session.timeZone", "UTC")
         .config("spark.ui.showConsoleProgress", "false")
         .getOrCreate()
     )
 
 
+def _num(v):
+    """Kafka metrikleri string olarak gelir; sayıya çevrilemeyeni None yap."""
+    try:
+        return int(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def snapshot_progress(queries):
+    """Her sorgunun son micro-batch ilerlemesini tek satırlık sözlüklere indir."""
+    rows = []
+    for q in queries:
+        p = q.lastProgress
+        if not p:
+            continue
+        src = (p.get("sources") or [{}])[0] or {}
+        met = src.get("metrics") or {}
+        st = (p.get("stateOperators") or [{}])[0] or {}
+        dur = p.get("durationMs") or {}
+        rows.append({
+            "wall_clock": time.time(),
+            "query": p.get("name") or "unnamed",
+            "batch_id": p.get("batchId"),
+            "batch_timestamp": p.get("timestamp"),
+            "num_input_rows": p.get("numInputRows"),
+            "input_rows_per_second": p.get("inputRowsPerSecond"),
+            "processed_rows_per_second": p.get("processedRowsPerSecond"),
+            "trigger_execution_ms": dur.get("triggerExecution"),
+            "add_batch_ms": dur.get("addBatch"),
+            "offsets_behind_latest_max": _num(met.get("maxOffsetsBehindLatest")),
+            "offsets_behind_latest_avg": _num(met.get("avgOffsetsBehindLatest")),
+            "state_rows_total": st.get("numRowsTotal"),
+            "state_memory_bytes": st.get("memoryUsedBytes"),
+        })
+    return rows
+
+
+def run_metrics_loop(spark, queries):
+    """Metrikleri yokla, boşaldığında veya süre dolduğunda sorguları durdur."""
+    print(f"metrics -> {METRICS_PATH} (poll {POLL_SECONDS}s, "
+          f"drain {DRAIN_POLLS}, max {MAX_RUNTIME_SECONDS or 'unlimited'}s)\n",
+          flush=True)
+    t0 = time.time()
+    idle = 0
+    seen = 0
+    with open(METRICS_PATH, "a", buffering=1) as fh:
+        header = {"event": "run_start", "wall_clock": t0,
+                  "spark_master": SPARK_MASTER, "shuffle_partitions": SHUFFLE_PARTITIONS,
+                  "trigger_seconds": TRIGGER_SECONDS,
+                  "max_offsets_per_trigger": MAX_OFFSETS_PER_TRIGGER or None,
+                  "run_tag": RUN_TAG or None, "topic": TOPIC,
+                  "console_sink": CONSOLE_SINK, "raw_path": RAW_PATH}
+        fh.write(json.dumps(header) + "\n")
+        try:
+            while True:
+                time.sleep(POLL_SECONDS)
+                rows = snapshot_progress(queries)
+                for r in rows:
+                    fh.write(json.dumps(r) + "\n")
+                if rows:
+                    tot = sum(r["num_input_rows"] or 0 for r in rows)
+                    lags = [r["offsets_behind_latest_max"] for r in rows
+                            if r["offsets_behind_latest_max"] is not None]
+                    lag = max(lags) if lags else None
+                    rate = max((r["processed_rows_per_second"] or 0) for r in rows)
+                    el = time.time() - t0
+                    print(f"  {el:7.1f}s  in {tot:>9,}  "
+                          f"{rate:>10,.0f} rec/s  "
+                          f"lag {'n/a' if lag is None else format(lag, ',')}", flush=True)
+                    # Boşalma ölçütü lag'dir: lastProgress son tamamlanan batch'i
+                    # gösterir, yeni veri yoksa num_input_rows eski değerde takılı
+                    # kalır ve satır sayısına bakmak koşuyu hiç bitirmez.
+                    # Sıfır lag işin bittiğini değil, Spark'ın geride olmadığını
+                    # gösterir. Kısıtlı hızda yük basan bir üreticiye Spark rahatça
+                    # yetişir ve lag sürekli sıfır kalır, bu yüzden boşalma kuralı
+                    # yalnızca üretici bittiğini bildirdikten sonra uygulanabilir.
+                    seen += tot
+                    load_done = (not LOAD_DONE_FILE) or os.path.exists(LOAD_DONE_FILE)
+                    drained = load_done and seen > 0 and (
+                        (lag == 0) if lag is not None else (tot == 0))
+                    idle = idle + 1 if drained else 0
+                    if idle >= DRAIN_POLLS:
+                        print("\nbacklog drained; stopping")
+                        break
+                if MAX_RUNTIME_SECONDS and (time.time() - t0) >= MAX_RUNTIME_SECONDS:
+                    print("\nmax runtime reached; stopping")
+                    break
+                for q in queries:
+                    if not q.isActive:
+                        print(f"\nquery '{q.name}' is no longer active; stopping")
+                        return
+        except KeyboardInterrupt:
+            print("\ninterrupted; stopping")
+        finally:
+            # Bir sorguyu batch'in ortasinda durdurmak o batch'in yazma isini
+            # iptal eder; tuttugu kayitlar sink'e hic ulasmaz ve kosu eksik
+            # rapor eder. processAllAvailable() kaynakta bekleyen her seyi once
+            # commit eder. Teklif edilen yuk bittigi icin burada bloke olmaz.
+            for q in queries:
+                try:
+                    if q.isActive:
+                        q.processAllAvailable()
+                except Exception as exc:
+                    print(f"  processAllAvailable('{q.name}') failed: {exc}")
+            fh.write(json.dumps({"event": "run_end", "wall_clock": time.time(),
+                                 "seconds": time.time() - t0}) + "\n")
+            for q in queries:
+                try:
+                    q.stop()
+                except Exception:
+                    pass
+
+
 def main():
     spark = build_spark()
     spark.sparkContext.setLogLevel("WARN")
     print(f"Spark: {spark.version} | Kafka: {KAFKA_BOOTSTRAP} | Topic: {TOPIC}")
+    print(f"master={SPARK_MASTER} shuffle={SHUFFLE_PARTITIONS} "
+          f"trigger={TRIGGER_SECONDS}s "
+          f"maxOffsetsPerTrigger={MAX_OFFSETS_PER_TRIGGER or 'unlimited'}")
 
     # 1) Kafka'dan oku
-    raw_df = (
+    reader = (
         spark.readStream
         .format("kafka")
         .option("kafka.bootstrap.servers", KAFKA_BOOTSTRAP)
         .option("subscribe", TOPIC)
         .option("startingOffsets", "earliest")
         .option("failOnDataLoss", "false")
-        .load()
     )
+    if MAX_OFFSETS_PER_TRIGGER:
+        reader = reader.option("maxOffsetsPerTrigger", MAX_OFFSETS_PER_TRIGGER)
+    raw_df = reader.load()
 
     # 2) JSON parse + tipli kolonlar
     parsed_df = (
@@ -126,15 +284,27 @@ def main():
         expr(f"CASE {threshold_expr} ELSE false END")
     )
 
+    # 4b) Uçtan uca gecikme: batch'in işlenme anı eksi üreticinin gönderme anı.
+    # current_timestamp() batch içinde bir kez değerlendirilir, yani bu değer
+    # kaydın ait olduğu micro-batch'in işlenme zamanıdır.
+    timed_df = (
+        flagged_df
+        .withColumn("processed_at", current_timestamp())
+        .withColumn(
+            "latency_ms",
+            (col("processed_at").cast("double") - col("ingested_time").cast("double")) * 1000.0,
+        )
+    )
+
     # 5a) RAW SINK — tüm dedup'lı event'ler Parquet'e (batch layer kaynağı)
     raw_query = (
-        flagged_df.writeStream
+        timed_df.writeStream
         .format("parquet")
         .option("path", RAW_PATH)
         .option("checkpointLocation", CKPT_RAW)
         .partitionBy("city", "parameter")
         .outputMode("append")
-        .trigger(processingTime="30 seconds")
+        .trigger(processingTime=f"{TRIGGER_SECONDS} seconds")
         .queryName("raw_events_sink")
         .start()
     )
@@ -168,39 +338,48 @@ def main():
         .option("checkpointLocation", CKPT_AGG)
         .partitionBy("city", "parameter")
         .outputMode("append")
-        .trigger(processingTime="30 seconds")
+        .trigger(processingTime=f"{TRIGGER_SECONDS} seconds")
         .queryName("aggregates_sink")
         .start()
     )
 
-    # 5c) CONSOLE SINK — sadece anomali alarmları
-    alerts_df = (
-        flagged_df
-        .filter(col("is_outlier") == True)
-        .select(
-            "event_time", "city", "station_name", "parameter", "value",
-            "aqi", "is_outlier",
-        )
-    )
-    alerts_query = (
-        alerts_df.writeStream
-        .format("console")
-        .option("truncate", "false")
-        .option("numRows", 20)
-        .option("checkpointLocation", CKPT_CONSOLE)
-        .outputMode("append")
-        .trigger(processingTime="30 seconds")
-        .queryName("alerts_console")
-        .start()
-    )
+    queries = [raw_query, agg_query]
 
-    print("\n=== 3 streaming query başladı ===")
+    # 5c) CONSOLE SINK — sadece anomali alarmları
+    if CONSOLE_SINK:
+        alerts_df = (
+            flagged_df
+            .filter(col("is_outlier") == True)
+            .select(
+                "event_time", "city", "station_name", "parameter", "value",
+                "aqi", "is_outlier",
+            )
+        )
+        alerts_query = (
+            alerts_df.writeStream
+            .format("console")
+            .option("truncate", "false")
+            .option("numRows", 20)
+            .option("checkpointLocation", CKPT_CONSOLE)
+            .outputMode("append")
+            .trigger(processingTime=f"{TRIGGER_SECONDS} seconds")
+            .queryName("alerts_console")
+            .start()
+        )
+        queries.append(alerts_query)
+
+    print(f"\n=== {len(queries)} streaming query başladı ===")
     print(f"  Raw events  → {RAW_PATH}")
     print(f"  Aggregates  → {AGG_PATH}")
-    print(f"  Alerts      → console (sadece is_outlier=true)\n")
-    print("Ctrl+C ile durdur.\n")
+    if CONSOLE_SINK:
+        print("  Alerts      → console (sadece is_outlier=true)")
+    print()
 
-    spark.streams.awaitAnyTermination()
+    if METRICS_PATH:
+        run_metrics_loop(spark, queries)
+    else:
+        print("Ctrl+C ile durdur.\n")
+        spark.streams.awaitAnyTermination()
 
 
 if __name__ == "__main__":

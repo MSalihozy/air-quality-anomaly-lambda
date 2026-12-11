@@ -1,0 +1,5 @@
+snapshot 20225 records x 1 = 20,225 to send
+topic air_quality_events | bootstrap localhost:9092 | rate unthrottled
+
+sent 20,225 records in 1.2 s = 16,460 rec/s
+summary -> data/bench/load_p4_c4_m1_t30.json

@@ -1,0 +1,235 @@
+26/12/08 14:39:06 WARN Utils: Your hostname, MSalihOZYUREK resolves to a loopback address: 127.0.1.1; using 10.255.255.254 instead (on interface lo)
+26/12/08 14:39:06 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+:: loading settings :: url = jar:file:/home/salih/opt/spark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /home/salih/.ivy2/cache
+The jars for the packages stored in: /home/salih/.ivy2/jars
+org.apache.spark#spark-sql-kafka-0-10_2.12 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-a5326bbb-c636-4cd2-9097-9879831f57f6;1.0
+	confs: [default]
+	found org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.1 in central
+	found org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.1 in central
+	found org.apache.kafka#kafka-clients;3.4.1 in central
+	found org.lz4#lz4-java;1.8.0 in central
+	found org.xerial.snappy#snappy-java;1.1.10.3 in central
+	found org.slf4j#slf4j-api;2.0.7 in central
+	found org.apache.hadoop#hadoop-client-runtime;3.3.4 in central
+	found org.apache.hadoop#hadoop-client-api;3.3.4 in central
+	found commons-logging#commons-logging;1.1.3 in central
+	found com.google.code.findbugs#jsr305;3.0.0 in central
+	found org.apache.commons#commons-pool2;2.11.1 in central
+:: resolution report :: resolve 235ms :: artifacts dl 9ms
+	:: modules in use:
+	com.google.code.findbugs#jsr305;3.0.0 from central in [default]
+	commons-logging#commons-logging;1.1.3 from central in [default]
+	org.apache.commons#commons-pool2;2.11.1 from central in [default]
+	org.apache.hadoop#hadoop-client-api;3.3.4 from central in [default]
+	org.apache.hadoop#hadoop-client-runtime;3.3.4 from central in [default]
+	org.apache.kafka#kafka-clients;3.4.1 from central in [default]
+	org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.1 from central in [default]
+	org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.1 from central in [default]
+	org.lz4#lz4-java;1.8.0 from central in [default]
+	org.slf4j#slf4j-api;2.0.7 from central in [default]
+	org.xerial.snappy#snappy-java;1.1.10.3 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   11  |   0   |   0   |   0   ||   11  |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-a5326bbb-c636-4cd2-9097-9879831f57f6
+	confs: [default]
+	0 artifacts copied, 11 already retrieved (0kB/7ms)
+26/12/08 14:39:06 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/08 14:39:07 INFO SparkContext: Running Spark version 3.5.1
+26/12/08 14:39:07 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/08 14:39:07 INFO SparkContext: Java version 17.0.21.1
+26/12/08 14:39:07 INFO ResourceUtils: ==============================================================
+26/12/08 14:39:07 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/08 14:39:07 INFO ResourceUtils: ==============================================================
+26/12/08 14:39:07 INFO SparkContext: Submitted application: AirQualitySpeedLayer
+26/12/08 14:39:07 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/08 14:39:07 INFO ResourceProfile: Limiting resource is cpu
+26/12/08 14:39:07 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/08 14:39:07 INFO SecurityManager: Changing view acls to: salih
+26/12/08 14:39:07 INFO SecurityManager: Changing modify acls to: salih
+26/12/08 14:39:07 INFO SecurityManager: Changing view acls groups to: 
+26/12/08 14:39:07 INFO SecurityManager: Changing modify acls groups to: 
+26/12/08 14:39:07 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: salih; groups with view permissions: EMPTY; users with modify permissions: salih; groups with modify permissions: EMPTY
+26/12/08 14:39:07 INFO Utils: Successfully started service 'sparkDriver' on port 33485.
+26/12/08 14:39:07 INFO SparkEnv: Registering MapOutputTracker
+26/12/08 14:39:07 INFO SparkEnv: Registering BlockManagerMaster
+26/12/08 14:39:07 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/08 14:39:07 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/08 14:39:07 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/08 14:39:07 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-83dcf65c-54b3-4f8c-b660-96477d1b0453
+26/12/08 14:39:07 INFO MemoryStore: MemoryStore started with capacity 3.4 GiB
+26/12/08 14:39:07 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/08 14:39:07 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/08 14:39:07 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/08 14:39:07 INFO SparkContext: Added JAR file:///home/salih/.ivy2/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.1.jar at spark://10.255.255.254:33485/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.1.jar with timestamp 1796729947415
+26/12/08 14:39:07 INFO SparkContext: Added JAR file:///home/salih/.ivy2/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.1.jar at spark://10.255.255.254:33485/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.1.jar with timestamp 1796729947415
+26/12/08 14:39:07 INFO SparkContext: Added JAR file:///home/salih/.ivy2/jars/org.apache.kafka_kafka-clients-3.4.1.jar at spark://10.255.255.254:33485/jars/org.apache.kafka_kafka-clients-3.4.1.jar with timestamp 1796729947415
+26/12/08 14:39:07 INFO SparkContext: Added JAR file:///home/salih/.ivy2/jars/com.google.code.findbugs_jsr305-3.0.0.jar at spark://10.255.255.254:33485/jars/com.google.code.findbugs_jsr305-3.0.0.jar with timestamp 1796729947415
+26/12/08 14:39:07 INFO SparkContext: Added JAR file:///home/salih/.ivy2/jars/org.apache.commons_commons-pool2-2.11.1.jar at spark://10.255.255.254:33485/jars/org.apache.commons_commons-pool2-2.11.1.jar with timestamp 1796729947415
+26/12/08 14:39:07 INFO SparkContext: Added JAR file:///home/salih/.ivy2/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar at spark://10.255.255.254:33485/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar with timestamp 1796729947415
+26/12/08 14:39:07 INFO SparkContext: Added JAR file:///home/salih/.ivy2/jars/org.lz4_lz4-java-1.8.0.jar at spark://10.255.255.254:33485/jars/org.lz4_lz4-java-1.8.0.jar with timestamp 1796729947415
+26/12/08 14:39:07 INFO SparkContext: Added JAR file:///home/salih/.ivy2/jars/org.xerial.snappy_snappy-java-1.1.10.3.jar at spark://10.255.255.254:33485/jars/org.xerial.snappy_snappy-java-1.1.10.3.jar with timestamp 1796729947415
+26/12/08 14:39:07 INFO SparkContext: Added JAR file:///home/salih/.ivy2/jars/org.slf4j_slf4j-api-2.0.7.jar at spark://10.255.255.254:33485/jars/org.slf4j_slf4j-api-2.0.7.jar with timestamp 1796729947415
+26/12/08 14:39:07 INFO SparkContext: Added JAR file:///home/salih/.ivy2/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar at spark://10.255.255.254:33485/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar with timestamp 1796729947415
+26/12/08 14:39:07 INFO SparkContext: Added JAR file:///home/salih/.ivy2/jars/commons-logging_commons-logging-1.1.3.jar at spark://10.255.255.254:33485/jars/commons-logging_commons-logging-1.1.3.jar with timestamp 1796729947415
+26/12/08 14:39:07 INFO SparkContext: Added file file:///home/salih/.ivy2/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.1.jar at file:///home/salih/.ivy2/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.1.jar with timestamp 1796729947415
+26/12/08 14:39:07 INFO Utils: Copying /home/salih/.ivy2/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.1.jar to /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.1.jar
+26/12/08 14:39:07 INFO SparkContext: Added file file:///home/salih/.ivy2/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.1.jar at file:///home/salih/.ivy2/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.1.jar with timestamp 1796729947415
+26/12/08 14:39:07 INFO Utils: Copying /home/salih/.ivy2/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.1.jar to /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.1.jar
+26/12/08 14:39:07 INFO SparkContext: Added file file:///home/salih/.ivy2/jars/org.apache.kafka_kafka-clients-3.4.1.jar at file:///home/salih/.ivy2/jars/org.apache.kafka_kafka-clients-3.4.1.jar with timestamp 1796729947415
+26/12/08 14:39:07 INFO Utils: Copying /home/salih/.ivy2/jars/org.apache.kafka_kafka-clients-3.4.1.jar to /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/org.apache.kafka_kafka-clients-3.4.1.jar
+26/12/08 14:39:07 INFO SparkContext: Added file file:///home/salih/.ivy2/jars/com.google.code.findbugs_jsr305-3.0.0.jar at file:///home/salih/.ivy2/jars/com.google.code.findbugs_jsr305-3.0.0.jar with timestamp 1796729947415
+26/12/08 14:39:07 INFO Utils: Copying /home/salih/.ivy2/jars/com.google.code.findbugs_jsr305-3.0.0.jar to /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/com.google.code.findbugs_jsr305-3.0.0.jar
+26/12/08 14:39:07 INFO SparkContext: Added file file:///home/salih/.ivy2/jars/org.apache.commons_commons-pool2-2.11.1.jar at file:///home/salih/.ivy2/jars/org.apache.commons_commons-pool2-2.11.1.jar with timestamp 1796729947415
+26/12/08 14:39:07 INFO Utils: Copying /home/salih/.ivy2/jars/org.apache.commons_commons-pool2-2.11.1.jar to /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/org.apache.commons_commons-pool2-2.11.1.jar
+26/12/08 14:39:07 INFO SparkContext: Added file file:///home/salih/.ivy2/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar at file:///home/salih/.ivy2/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar with timestamp 1796729947415
+26/12/08 14:39:07 INFO Utils: Copying /home/salih/.ivy2/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar to /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar
+26/12/08 14:39:07 INFO SparkContext: Added file file:///home/salih/.ivy2/jars/org.lz4_lz4-java-1.8.0.jar at file:///home/salih/.ivy2/jars/org.lz4_lz4-java-1.8.0.jar with timestamp 1796729947415
+26/12/08 14:39:07 INFO Utils: Copying /home/salih/.ivy2/jars/org.lz4_lz4-java-1.8.0.jar to /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/org.lz4_lz4-java-1.8.0.jar
+26/12/08 14:39:07 INFO SparkContext: Added file file:///home/salih/.ivy2/jars/org.xerial.snappy_snappy-java-1.1.10.3.jar at file:///home/salih/.ivy2/jars/org.xerial.snappy_snappy-java-1.1.10.3.jar with timestamp 1796729947415
+26/12/08 14:39:07 INFO Utils: Copying /home/salih/.ivy2/jars/org.xerial.snappy_snappy-java-1.1.10.3.jar to /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/org.xerial.snappy_snappy-java-1.1.10.3.jar
+26/12/08 14:39:07 INFO SparkContext: Added file file:///home/salih/.ivy2/jars/org.slf4j_slf4j-api-2.0.7.jar at file:///home/salih/.ivy2/jars/org.slf4j_slf4j-api-2.0.7.jar with timestamp 1796729947415
+26/12/08 14:39:07 INFO Utils: Copying /home/salih/.ivy2/jars/org.slf4j_slf4j-api-2.0.7.jar to /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/org.slf4j_slf4j-api-2.0.7.jar
+26/12/08 14:39:07 INFO SparkContext: Added file file:///home/salih/.ivy2/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar at file:///home/salih/.ivy2/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar with timestamp 1796729947415
+26/12/08 14:39:07 INFO Utils: Copying /home/salih/.ivy2/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar to /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/org.apache.hadoop_hadoop-client-api-3.3.4.jar
+26/12/08 14:39:07 INFO SparkContext: Added file file:///home/salih/.ivy2/jars/commons-logging_commons-logging-1.1.3.jar at file:///home/salih/.ivy2/jars/commons-logging_commons-logging-1.1.3.jar with timestamp 1796729947415
+26/12/08 14:39:07 INFO Utils: Copying /home/salih/.ivy2/jars/commons-logging_commons-logging-1.1.3.jar to /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/commons-logging_commons-logging-1.1.3.jar
+26/12/08 14:39:07 INFO Executor: Starting executor ID driver on host 10.255.255.254
+26/12/08 14:39:07 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/08 14:39:07 INFO Executor: Java version 17.0.21.1
+26/12/08 14:39:07 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/08 14:39:07 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@4f3c4560 for default.
+26/12/08 14:39:07 INFO Executor: Fetching file:///home/salih/.ivy2/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar with timestamp 1796729947415
+26/12/08 14:39:07 INFO Utils: /home/salih/.ivy2/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar has been previously copied to /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/org.apache.hadoop_hadoop-client-api-3.3.4.jar
+26/12/08 14:39:07 INFO Executor: Fetching file:///home/salih/.ivy2/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar with timestamp 1796729947415
+26/12/08 14:39:07 INFO Utils: /home/salih/.ivy2/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar has been previously copied to /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar
+26/12/08 14:39:07 INFO Executor: Fetching file:///home/salih/.ivy2/jars/org.apache.commons_commons-pool2-2.11.1.jar with timestamp 1796729947415
+26/12/08 14:39:07 INFO Utils: /home/salih/.ivy2/jars/org.apache.commons_commons-pool2-2.11.1.jar has been previously copied to /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/org.apache.commons_commons-pool2-2.11.1.jar
+26/12/08 14:39:07 INFO Executor: Fetching file:///home/salih/.ivy2/jars/commons-logging_commons-logging-1.1.3.jar with timestamp 1796729947415
+26/12/08 14:39:07 INFO Utils: /home/salih/.ivy2/jars/commons-logging_commons-logging-1.1.3.jar has been previously copied to /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/commons-logging_commons-logging-1.1.3.jar
+26/12/08 14:39:07 INFO Executor: Fetching file:///home/salih/.ivy2/jars/com.google.code.findbugs_jsr305-3.0.0.jar with timestamp 1796729947415
+26/12/08 14:39:07 INFO Utils: /home/salih/.ivy2/jars/com.google.code.findbugs_jsr305-3.0.0.jar has been previously copied to /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/com.google.code.findbugs_jsr305-3.0.0.jar
+26/12/08 14:39:07 INFO Executor: Fetching file:///home/salih/.ivy2/jars/org.slf4j_slf4j-api-2.0.7.jar with timestamp 1796729947415
+26/12/08 14:39:07 INFO Utils: /home/salih/.ivy2/jars/org.slf4j_slf4j-api-2.0.7.jar has been previously copied to /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/org.slf4j_slf4j-api-2.0.7.jar
+26/12/08 14:39:07 INFO Executor: Fetching file:///home/salih/.ivy2/jars/org.lz4_lz4-java-1.8.0.jar with timestamp 1796729947415
+26/12/08 14:39:07 INFO Utils: /home/salih/.ivy2/jars/org.lz4_lz4-java-1.8.0.jar has been previously copied to /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/org.lz4_lz4-java-1.8.0.jar
+26/12/08 14:39:07 INFO Executor: Fetching file:///home/salih/.ivy2/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.1.jar with timestamp 1796729947415
+26/12/08 14:39:07 INFO Utils: /home/salih/.ivy2/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.1.jar has been previously copied to /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.1.jar
+26/12/08 14:39:07 INFO Executor: Fetching file:///home/salih/.ivy2/jars/org.xerial.snappy_snappy-java-1.1.10.3.jar with timestamp 1796729947415
+26/12/08 14:39:07 INFO Utils: /home/salih/.ivy2/jars/org.xerial.snappy_snappy-java-1.1.10.3.jar has been previously copied to /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/org.xerial.snappy_snappy-java-1.1.10.3.jar
+26/12/08 14:39:07 INFO Executor: Fetching file:///home/salih/.ivy2/jars/org.apache.kafka_kafka-clients-3.4.1.jar with timestamp 1796729947415
+26/12/08 14:39:07 INFO Utils: /home/salih/.ivy2/jars/org.apache.kafka_kafka-clients-3.4.1.jar has been previously copied to /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/org.apache.kafka_kafka-clients-3.4.1.jar
+26/12/08 14:39:07 INFO Executor: Fetching file:///home/salih/.ivy2/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.1.jar with timestamp 1796729947415
+26/12/08 14:39:07 INFO Utils: /home/salih/.ivy2/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.1.jar has been previously copied to /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.1.jar
+26/12/08 14:39:07 INFO Executor: Fetching spark://10.255.255.254:33485/jars/org.xerial.snappy_snappy-java-1.1.10.3.jar with timestamp 1796729947415
+26/12/08 14:39:07 INFO TransportClientFactory: Successfully created connection to /10.255.255.254:33485 after 10 ms (0 ms spent in bootstraps)
+26/12/08 14:39:07 INFO Utils: Fetching spark://10.255.255.254:33485/jars/org.xerial.snappy_snappy-java-1.1.10.3.jar to /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/fetchFileTemp196381900642789402.tmp
+26/12/08 14:39:07 INFO Utils: /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/fetchFileTemp196381900642789402.tmp has been previously copied to /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/org.xerial.snappy_snappy-java-1.1.10.3.jar
+26/12/08 14:39:07 INFO Executor: Adding file:/tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/org.xerial.snappy_snappy-java-1.1.10.3.jar to class loader default
+26/12/08 14:39:07 INFO Executor: Fetching spark://10.255.255.254:33485/jars/commons-logging_commons-logging-1.1.3.jar with timestamp 1796729947415
+26/12/08 14:39:07 INFO Utils: Fetching spark://10.255.255.254:33485/jars/commons-logging_commons-logging-1.1.3.jar to /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/fetchFileTemp17867192989723309719.tmp
+26/12/08 14:39:07 INFO Utils: /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/fetchFileTemp17867192989723309719.tmp has been previously copied to /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/commons-logging_commons-logging-1.1.3.jar
+26/12/08 14:39:07 INFO Executor: Adding file:/tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/commons-logging_commons-logging-1.1.3.jar to class loader default
+26/12/08 14:39:07 INFO Executor: Fetching spark://10.255.255.254:33485/jars/org.apache.kafka_kafka-clients-3.4.1.jar with timestamp 1796729947415
+26/12/08 14:39:07 INFO Utils: Fetching spark://10.255.255.254:33485/jars/org.apache.kafka_kafka-clients-3.4.1.jar to /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/fetchFileTemp7252478161932641648.tmp
+26/12/08 14:39:07 INFO Utils: /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/fetchFileTemp7252478161932641648.tmp has been previously copied to /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/org.apache.kafka_kafka-clients-3.4.1.jar
+26/12/08 14:39:07 INFO Executor: Adding file:/tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/org.apache.kafka_kafka-clients-3.4.1.jar to class loader default
+26/12/08 14:39:07 INFO Executor: Fetching spark://10.255.255.254:33485/jars/org.lz4_lz4-java-1.8.0.jar with timestamp 1796729947415
+26/12/08 14:39:07 INFO Utils: Fetching spark://10.255.255.254:33485/jars/org.lz4_lz4-java-1.8.0.jar to /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/fetchFileTemp17546715636025864512.tmp
+26/12/08 14:39:07 INFO Utils: /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/fetchFileTemp17546715636025864512.tmp has been previously copied to /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/org.lz4_lz4-java-1.8.0.jar
+26/12/08 14:39:07 INFO Executor: Adding file:/tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/org.lz4_lz4-java-1.8.0.jar to class loader default
+26/12/08 14:39:07 INFO Executor: Fetching spark://10.255.255.254:33485/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.1.jar with timestamp 1796729947415
+26/12/08 14:39:07 INFO Utils: Fetching spark://10.255.255.254:33485/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.1.jar to /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/fetchFileTemp4109627900174896522.tmp
+26/12/08 14:39:07 INFO Utils: /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/fetchFileTemp4109627900174896522.tmp has been previously copied to /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.1.jar
+26/12/08 14:39:07 INFO Executor: Adding file:/tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.1.jar to class loader default
+26/12/08 14:39:07 INFO Executor: Fetching spark://10.255.255.254:33485/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar with timestamp 1796729947415
+26/12/08 14:39:07 INFO Utils: Fetching spark://10.255.255.254:33485/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar to /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/fetchFileTemp2711047781116572784.tmp
+26/12/08 14:39:08 INFO Utils: /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/fetchFileTemp2711047781116572784.tmp has been previously copied to /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar
+26/12/08 14:39:08 INFO Executor: Adding file:/tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar to class loader default
+26/12/08 14:39:08 INFO Executor: Fetching spark://10.255.255.254:33485/jars/com.google.code.findbugs_jsr305-3.0.0.jar with timestamp 1796729947415
+26/12/08 14:39:08 INFO Utils: Fetching spark://10.255.255.254:33485/jars/com.google.code.findbugs_jsr305-3.0.0.jar to /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/fetchFileTemp13553600085831849120.tmp
+26/12/08 14:39:08 INFO Utils: /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/fetchFileTemp13553600085831849120.tmp has been previously copied to /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/com.google.code.findbugs_jsr305-3.0.0.jar
+26/12/08 14:39:08 INFO Executor: Adding file:/tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/com.google.code.findbugs_jsr305-3.0.0.jar to class loader default
+26/12/08 14:39:08 INFO Executor: Fetching spark://10.255.255.254:33485/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.1.jar with timestamp 1796729947415
+26/12/08 14:39:08 INFO Utils: Fetching spark://10.255.255.254:33485/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.1.jar to /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/fetchFileTemp5685851973082330165.tmp
+26/12/08 14:39:08 INFO Utils: /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/fetchFileTemp5685851973082330165.tmp has been previously copied to /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.1.jar
+26/12/08 14:39:08 INFO Executor: Adding file:/tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.1.jar to class loader default
+26/12/08 14:39:08 INFO Executor: Fetching spark://10.255.255.254:33485/jars/org.apache.commons_commons-pool2-2.11.1.jar with timestamp 1796729947415
+26/12/08 14:39:08 INFO Utils: Fetching spark://10.255.255.254:33485/jars/org.apache.commons_commons-pool2-2.11.1.jar to /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/fetchFileTemp16590817130157023710.tmp
+26/12/08 14:39:08 INFO Utils: /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/fetchFileTemp16590817130157023710.tmp has been previously copied to /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/org.apache.commons_commons-pool2-2.11.1.jar
+26/12/08 14:39:08 INFO Executor: Adding file:/tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/org.apache.commons_commons-pool2-2.11.1.jar to class loader default
+26/12/08 14:39:08 INFO Executor: Fetching spark://10.255.255.254:33485/jars/org.slf4j_slf4j-api-2.0.7.jar with timestamp 1796729947415
+26/12/08 14:39:08 INFO Utils: Fetching spark://10.255.255.254:33485/jars/org.slf4j_slf4j-api-2.0.7.jar to /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/fetchFileTemp10229626864707477417.tmp
+26/12/08 14:39:08 INFO Utils: /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/fetchFileTemp10229626864707477417.tmp has been previously copied to /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/org.slf4j_slf4j-api-2.0.7.jar
+26/12/08 14:39:08 INFO Executor: Adding file:/tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/org.slf4j_slf4j-api-2.0.7.jar to class loader default
+26/12/08 14:39:08 INFO Executor: Fetching spark://10.255.255.254:33485/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar with timestamp 1796729947415
+26/12/08 14:39:08 INFO Utils: Fetching spark://10.255.255.254:33485/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar to /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/fetchFileTemp17840038888212622669.tmp
+26/12/08 14:39:08 INFO Utils: /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/fetchFileTemp17840038888212622669.tmp has been previously copied to /tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/org.apache.hadoop_hadoop-client-api-3.3.4.jar
+26/12/08 14:39:08 INFO Executor: Adding file:/tmp/spark-6863bafd-097a-468d-b5a9-5e06de135ede/userFiles-212557bb-2e67-4041-825c-d430c6dba67e/org.apache.hadoop_hadoop-client-api-3.3.4.jar to class loader default
+26/12/08 14:39:08 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 46011.
+26/12/08 14:39:08 INFO NettyBlockTransferService: Server created on 10.255.255.254:46011
+26/12/08 14:39:08 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/08 14:39:08 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 10.255.255.254, 46011, None)
+26/12/08 14:39:08 INFO BlockManagerMasterEndpoint: Registering block manager 10.255.255.254:46011 with 3.4 GiB RAM, BlockManagerId(driver, 10.255.255.254, 46011, None)
+26/12/08 14:39:08 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 10.255.255.254, 46011, None)
+26/12/08 14:39:08 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 10.255.255.254, 46011, None)
+Spark: 3.5.1 | Kafka: localhost:9092 | Topic: air_quality_events
+master=local[4] shuffle=4 trigger=30s maxOffsetsPerTrigger=unlimited
+26/12/08 14:39:09 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/08 14:39:09 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+
+=== 2 streaming query başladı ===
+  Raw events  → data/raw_parquet/events_p4_c4_m432_t30_s6
+  Aggregates  → data/raw_parquet/aggregates_p4_c4_m432_t30_s6
+
+metrics -> data/bench/p4_c4_m432_t30_s6.jsonl (poll 5.0s, drain 3, max 900.0s)
+
+26/12/08 14:39:09 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+26/12/08 14:39:09 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+      5.0s  in         0           0 rec/s  lag 0
+     10.0s  in         0           0 rec/s  lag 0
+     15.9s  in         0           0 rec/s  lag 0
+     20.9s  in         0           0 rec/s  lag 0
+     25.9s  in         0           0 rec/s  lag 0
+     30.9s  in 1,349,256     104,367 rec/s  lag 0
+     35.9s  in 1,349,256     104,367 rec/s  lag 0
+     40.9s  in 1,349,256     104,367 rec/s  lag 0
+     45.9s  in 1,349,256     104,367 rec/s  lag 0
+     51.8s  in 1,349,256     104,367 rec/s  lag 0
+     56.8s  in 1,349,256     104,367 rec/s  lag 0
+     61.8s  in 2,795,300     168,962 rec/s  lag 0
+     66.8s  in 2,795,300     168,962 rec/s  lag 0
+     71.8s  in 2,795,300     168,962 rec/s  lag 0
+     76.8s  in 2,795,300     168,962 rec/s  lag 0
+     82.7s  in 2,795,300     168,962 rec/s  lag 0
+     87.7s  in 2,795,300     168,962 rec/s  lag 0
+     92.7s  in 2,880,080     144,655 rec/s  lag 0
+     97.7s  in 2,880,080     144,655 rec/s  lag 0
+    102.7s  in 2,880,080     144,655 rec/s  lag 0
+    107.7s  in 2,880,080     144,655 rec/s  lag 0
+    112.7s  in 2,880,080     144,655 rec/s  lag 0
+    118.6s  in 2,880,080     144,655 rec/s  lag 0
+    123.6s  in 2,795,098     143,944 rec/s  lag 0
+    128.6s  in 2,795,098     143,944 rec/s  lag 0
+    133.6s  in 2,795,098     143,944 rec/s  lag 0
+    138.6s  in 2,795,098     143,944 rec/s  lag 0
+    143.6s  in 2,795,098     143,944 rec/s  lag 0
+    149.5s  in 2,795,098     143,944 rec/s  lag 0
+    154.5s  in 2,795,236     143,906 rec/s  lag 0
+    159.5s  in 2,795,236     143,906 rec/s  lag 0
+    164.5s  in 2,795,236     143,906 rec/s  lag 0
+    169.5s  in 2,795,236     143,906 rec/s  lag 0
+    174.5s  in 2,795,236     143,906 rec/s  lag 0
+    179.5s  in 2,795,236     143,906 rec/s  lag 0
+    185.4s  in 2,795,208     133,029 rec/s  lag 0
+    190.4s  in 2,795,208     133,029 rec/s  lag 0
+    195.4s  in 2,795,208     133,029 rec/s  lag 0
+    200.4s  in 2,795,208     133,029 rec/s  lag 0
+    205.4s  in 2,795,208     133,029 rec/s  lag 0
+
+backlog drained; stopping

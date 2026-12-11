@@ -1,0 +1,67 @@
+[data_prep] Raw events okunuyor...
+[data_prep]   Long format: 20225 satır, 39 istasyon
+[data_prep] Long → wide pivot...
+[data_prep]   Wide format: 2178 satır × 21 kolon
+[data_prep] Engineered feature'lar ekleniyor...
+[data_prep] Eksik feature filtresi (min 8 core feature)...
+[data_prep]   2178 → 1333 satır
+[data_prep] Missing imputation...
+[data_prep] Train/val split...
+[data_prep]   Train: 1066 | Val: 267
+
+=== Turkey ===  held-out test 160 | early 286 | other regions 465 | region share in SEEN 232
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796469372.763982  890269 cuda_executor.cc:1001] could not open file to read NUMA node: /sys/bus/pci/devices/0000:01:00.0/numa_node
+Your kernel may have been built without NUMA support.
+  unseen  seed=42  n= 465  ran=1200  mean=3.0327  median=1.5692  CAP
+  unseen  seed=43  n= 465  ran=1200  mean=2.6317  median=1.3942  CAP
+  unseen  seed=44  n= 465  ran=1200  mean=3.5814  median=2.9486  CAP
+  unseen  seed=45  n= 465  ran=1200  mean=4.2736  median=3.2656  CAP
+  unseen  seed=46  n= 465  ran=1200  mean=3.6207  median=2.4638  CAP
+  --> unseen: mean 3.4280 +/- 0.5597 | median 2.3283 +/- 0.7390
+  seen    seed=42  n= 465  ran=1200  mean=0.2467  median=0.1782  CAP
+  seen    seed=43  n= 465  ran=1200  mean=0.2419  median=0.1702  CAP
+  seen    seed=44  n= 465  ran= 716  mean=0.2382  median=0.1632
+  seen    seed=45  n= 465  ran= 498  mean=0.4858  median=0.1908
+  seen    seed=46  n= 465  ran= 958  mean=0.2173  median=0.1855
+  --> seen: mean 0.2860 +/- 0.1004 | median 0.1776 +/- 0.0100
+  GAP mean +3.1420 | GAP median +2.1507 | permutation p = 0.0079 | complete separation: yes
+
+=== Western Europe ===  held-out test 42 | early 64 | other regions 928 | region share in SEEN 64
+  unseen  seed=42  n= 928  ran=1200  mean=1.5816  median=1.4089  CAP
+  unseen  seed=43  n= 928  ran= 962  mean=0.8284  median=0.8187
+  unseen  seed=44  n= 928  ran=1148  mean=0.6724  median=0.6763
+  unseen  seed=45  n= 928  ran=1200  mean=0.8793  median=0.7933  CAP
+  unseen  seed=46  n= 928  ran=1200  mean=0.6890  median=0.6271  CAP
+  --> unseen: mean 0.9301 +/- 0.3352 | median 0.8649 +/- 0.2812
+  seen    seed=42  n= 928  ran=1200  mean=0.3370  median=0.3316  CAP
+  seen    seed=43  n= 928  ran=1200  mean=0.3443  median=0.3657  CAP
+  seen    seed=44  n= 928  ran=1200  mean=0.4882  median=0.4385  CAP
+  seen    seed=45  n= 928  ran=1200  mean=0.4029  median=0.3963  CAP
+  seen    seed=46  n= 928  ran=1200  mean=0.3023  median=0.2950  CAP
+  --> seen: mean 0.3750 +/- 0.0652 | median 0.3654 +/- 0.0498
+  GAP mean +0.5552 | GAP median +0.4995 | permutation p = 0.0079 | complete separation: yes
+
+=== South Asia ===  held-out test 108 | early 167 | other regions 723 | region share in SEEN 167
+  unseen  seed=42  n= 723  ran=1200  mean=251.8275  median=204.9516  CAP
+  unseen  seed=43  n= 723  ran=1200  mean=241.2964  median=198.1094  CAP
+  unseen  seed=44  n= 723  ran=1200  mean=232.2989  median=201.1468  CAP
+  unseen  seed=45  n= 723  ran=1200  mean=245.3119  median=203.3272  CAP
+  unseen  seed=46  n= 723  ran=1200  mean=240.9532  median=197.7160  CAP
+  --> unseen: mean 242.3376 +/- 6.3668 | median 201.0502 +/- 2.8348
+  seen    seed=42  n= 723  ran=1200  mean=5.0356  median=0.5950  CAP
+  seen    seed=43  n= 723  ran=1200  mean=2.7968  median=0.3497  CAP
+  seen    seed=44  n= 723  ran=1200  mean=4.1902  median=0.4164  CAP
+  seen    seed=45  n= 723  ran=1083  mean=5.1512  median=0.3364
+  seen    seed=46  n= 723  ran= 653  mean=4.7539  median=0.3998
+  --> seen: mean 4.3856 +/- 0.8610 | median 0.4194 +/- 0.0927
+  GAP mean +237.9520 | GAP median +200.6308 | permutation p = 0.0079 | complete separation: yes
+
+region              unseen      seen       gap        p  separated
+------------------------------------------------------------------
+Turkey              3.4280    0.2860   +3.1420   0.0079        yes
+Western Europe      0.9301    0.3750   +0.5552   0.0079        yes
+South Asia        242.3376    4.3856 +237.9520   0.0079        yes
+------------------------------------------------------------------
+WARNING: 23 run(s) hit the 1200-epoch cap and are not converged.
+Saved: data/loco_results.json

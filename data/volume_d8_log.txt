@@ -1,0 +1,50 @@
+[data_prep] Raw events okunuyor...
+[data_prep]   Long format: 20225 satır, 39 istasyon
+[data_prep] Long → wide pivot...
+[data_prep]   Wide format: 2178 satır × 21 kolon
+[data_prep] Engineered feature'lar ekleniyor...
+[data_prep] Eksik feature filtresi (min 8 core feature)...
+[data_prep]   2178 → 1333 satır
+[data_prep] Missing imputation...
+[data_prep] Train/val split...
+[data_prep]   Train: 1066 | Val: 267
+Version A sequence count: 347
+budget 1200 epochs, patience 120
+
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796539001.058272     436 cuda_executor.cc:1001] could not open file to read NUMA node: /sys/bus/pci/devices/0000:01:00.0/numa_node
+Your kernel may have been built without NUMA support.
+  A seed=42  n= 347  ran= 283  val=0.6010
+  A seed=43  n= 347  ran= 212  val=0.4123
+  A seed=44  n= 347  ran= 278  val=0.4347
+  A seed=45  n= 347  ran= 346  val=0.5661
+  A seed=46  n= 347  ran= 186  val=0.5169
+  --> A (347 seq, non-Turkish only): 0.5062 +/- 0.0730
+
+  B seed=42  n= 793  ran= 252  val=0.3428
+  B seed=43  n= 793  ran= 222  val=0.3519
+  B seed=44  n= 793  ran= 188  val=0.3960
+  B seed=45  n= 793  ran= 581  val=0.3130
+  B seed=46  n= 793  ran= 286  val=0.3238
+  --> B (full coverage): 0.3455 +/- 0.0287
+
+  C seed=42  n= 347  ran= 286  val=0.3772
+  C seed=43  n= 347  ran= 520  val=0.3245
+  C seed=44  n= 347  ran= 215  val=0.4343
+  C seed=45  n= 347  ran= 356  val=0.3379
+  C seed=46  n= 347  ran= 695  val=0.3168
+  --> C (matched volume, full diversity): 0.3582 +/- 0.0434
+
+==============================================================
+config                                 n  val mean      sd
+A (347 seq, non-Turkish only)        347    0.5062  0.0730
+C (matched volume, full diversity)   347    0.3582  0.0434
+B (full coverage)                    793    0.3455  0.0287
+--------------------------------------------------------------
+diversity effect at matched volume (A->C): +29.2%   permutation p = 0.0159
+volume effect at full diversity   (C->B): +3.5%   permutation p = 0.6667
+combined                          (A->B): +31.7%   permutation p = 0.0079
+
+A-B difference 0.1607 against pooled sd 0.0976
+seed-matched: Version B beat Version A in 5 of 5 runs
+Saved: data/volume_control_results.json

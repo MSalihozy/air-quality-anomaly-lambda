@@ -1,0 +1,11 @@
+{
+  "multiplier": 72,
+  "target_rate": 8000.0,
+  "no_send": false,
+  "records": 1456200,
+  "seconds": 182.0263188550016,
+  "achieved_rate": 7999.942036733594,
+  "topic": "air_quality_events",
+  "snapshot_records": 20225,
+  "finished_at": "2026-12-08T11:32:22.212046+00:00"
+}

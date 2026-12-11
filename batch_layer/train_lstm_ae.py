@@ -43,11 +43,11 @@ LSTM_META_PATH = MODELS_DIR / "lstm_metadata.json"
 
 # Hiperparametreler
 SEQUENCE_LEN = 12
-LATENT_DIM = 4
+LATENT_DIM = 8            # 4 -> 8: converged 5-seed ablation, p = 0.016 against d=4
 HIDDEN_DIM = 12
-EPOCHS = 200            # 50 → 200, küçük veri için daha çok iterasyon
+EPOCHS = 1200             # raised: the 200-epoch cap stopped training before convergence
 BATCH_SIZE = 16         # 32 → 16, küçük data için daha çok güncelleme
-PATIENCE = 20           # 8 → 20, gürültülü loss için tolerans
+PATIENCE = 120            # raised: the 41-sequence validation set makes val_loss noisy
 LEARNING_RATE = 5e-4    # 1e-3 → 5e-4, daha stabil iniş
 KERAS_VAL_SPLIT = 0.15  # YENİ: Keras kendi içinde val ayırsın (val sequence'ımız 0)
 RANDOM_STATE = 42
